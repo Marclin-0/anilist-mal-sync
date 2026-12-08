@@ -630,3 +630,4 @@ This project is not affiliated with AniList or MyAnimeList. Use at your own risk
 - [Hato](https://github.com/Atelier-Shiori/Hato) for JSON API anime and manga
 - [Jikan](https://jikan.moe/) for unofficial MyAnimeList API
 - [MangaBaka](https://mangabaka.org) (CC BY-NC-SA 4.0) for manga ID mapping, aggregating data from AniList, MyAnimeList, Kitsu, MangaUpdates, Shikimori, and Anime-Planet
+.
