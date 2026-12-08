@@ -1,23 +1,21 @@
 name: Automated AniList to MAL Sync
 
 on:
-  workflow_dispatch: # Allows you to manually trigger it via a button
+  workflow_dispatch: 
   schedule:
-    - cron: '0 * * * *' # Automatically runs every hour in the background
+    - cron: '0 * * * *' 
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Run Sync Tool
-        uses: docker://ghcr.io/bigspawn/anilist-mal-sync:latest
-        env:
-          ANILIST_CLIENT_ID: ${{ secrets.ANILIST_CLIENT_ID }}
-          ANILIST_CLIENT_SECRET: ${{ secrets.ANILIST_CLIENT_SECRET }}
-          ANILIST_USERNAME: ${{ secrets.ANILIST_USERNAME }}
-          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
-          MAL_CLIENT_SECRET: ${{ secrets.MAL_CLIENT_SECRET }}
-          MAL_USERNAME: ${{ secrets.MAL_USERNAME }}
-        with:
-          args: sync --all
-          
+      - name: Run Sync Tool Directly via Docker
+        run: |
+          docker run --rm \
+            -e ANILIST_CLIENT_ID="${{ secrets.ANILIST_CLIENT_ID }}" \
+            -e ANILIST_CLIENT_SECRET="${{ secrets.ANILIST_CLIENT_SECRET }}" \
+            -e ANILIST_USERNAME="${{ secrets.ANILIST_USERNAME }}" \
+            -e MAL_CLIENT_ID="${{ secrets.MAL_CLIENT_ID }}" \
+            -e MAL_CLIENT_SECRET="${{ secrets.MAL_CLIENT_SECRET }}" \
+            -e MAL_USERNAME="${{ secrets.MAL_USERNAME }}" \
+            ghcr.io/bigspawn/anilist-mal-sync:latest sync --all
